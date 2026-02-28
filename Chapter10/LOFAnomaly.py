@@ -30,7 +30,7 @@ def lof_detector(data, n_neighbors=20, contamination=0.05):
     if hasattr(lof, '_decision_function'):
         scores = -lof._decision_function(data)
     else:
-        scores = -lof.decision_function(data)  # In newer sklearn versions
+        scores = -lof.negative_outlier_factor_ # In newer sklearn versions
     
     return anomalies, scores
 
