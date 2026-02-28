@@ -1,4 +1,72 @@
 from sklearn.feature_extraction.text import CountVectorizer
+import email
+from email.parser import Parser
+import string
+import nltk 
+from nltk.corpus import stopwords
+
+def clean_text(text):
+    """
+    Clean and normalize text.
+    
+    Parameters:
+    text (str): Input text
+    
+    Returns:
+    str: Cleaned text
+    """
+    # Convert to lowercase
+    text = text.lower()
+    
+    # Remove URLs
+    text = re.sub(r'http\S+', ' url ', text)
+    
+    # Remove email addresses
+    text = re.sub(r'\S+@\S+', ' email ', text)
+    
+    # Remove currency symbols and numbers
+    text = re.sub(r'[$€£¥]|\d+', ' money ', text)
+    
+    # Remove punctuation
+    text = text.translate(str.maketrans('', '', string.punctuation))
+    
+    # Remove extra whitespace
+    text = re.sub(r'\s+', ' ', text).strip()
+    
+    return text
+
+def tokenize_text(text, remove_stopwords=True, stemming=False, lemmatization=False):
+    """
+    Tokenize text with options for stopword removal, stemming, and lemmatization.
+    
+    Parameters:
+    text (str): Input text
+    remove_stopwords (bool): Whether to remove stopwords
+    stemming (bool): Whether to apply stemming
+    lemmatization (bool): Whether to apply lemmatization
+    
+    Returns:
+    list: List of tokens
+    """
+    # Tokenize
+    tokens = nltk.word_tokenize(text)
+    
+    # Remove stopwords
+    if remove_stopwords:
+        stop_words = set(stopwords.words('english'))
+        tokens = [token for token in tokens if token not in stop_words]
+    
+    # Apply stemming
+    if stemming:
+        stemmer = PorterStemmer()
+        tokens = [stemmer.stem(token) for token in tokens]
+    
+    # Apply lemmatization
+    if lemmatization:
+        lemmatizer = WordNetLemmatizer()
+        tokens = [lemmatizer.lemmatize(token) for token in tokens]
+    
+    return tokens
 
 def preprocess_email(raw_email):
     """
@@ -56,7 +124,7 @@ def preprocess_email(raw_email):
     result['clean_text'] = clean_text(combined_text)
     
     return result
-    
+
 def extract_bow_features(emails, max_features=1000, ngram_range=(1, 1), binary=False):
     """
     Extract Bag of Words features from a list of emails.

@@ -58,11 +58,17 @@ pip install -r requirements.txt
 ```
 
 ### 4. Download NLTK Data (Required for Chapter 11)
-If you plan to run text classification examples from Chapter 11, download the required NLTK data:
+**Note**: Chapter 11 scripts automatically download NLTK data when first run. Alternatively, you can manually download them:
 
 ```python
-python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('wordnet')"
+python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('stopwords'); nltk.download('wordnet')"
 ```
+
+Required NLTK packages:
+- `punkt` - Sentence tokenizer
+- `punkt_tab` - Updated tokenizer models
+- `stopwords` - Common stopwords
+- `wordnet` - Lexical database for lemmatization
 
 ## Running the Code
 
