@@ -1,5 +1,62 @@
 from sklearn.feature_extraction.text import CountVectorizer
 
+def preprocess_email(raw_email):
+    """
+    Preprocess a raw email into clean text.
+    
+    Parameters:
+    raw_email (str): Raw email content including headers, HTML, etc.
+    
+    Returns:
+    dict: Dictionary containing extracted email parts and clean text
+    """
+    # Parse the email
+    parsed_email = email.message_from_string(raw_email)
+    
+    # Extract email parts
+    result = {
+        'subject': parsed_email.get('Subject', ''),
+        'from': parsed_email.get('From', ''),
+        'to': parsed_email.get('To', ''),
+        'body_text': '',
+        'clean_text': ''
+    }
+    
+    # Get the body content
+    if parsed_email.is_multipart():
+        for part in parsed_email.walk():
+            content_type = part.get_content_type()
+            content_disposition = str(part.get('Content-Disposition'))
+            
+            # Skip attachments
+            if 'attachment' in content_disposition:
+                continue
+                
+            # Get text content
+            if content_type == 'text/plain':
+                result['body_text'] += part.get_payload(decode=True).decode('utf-8', errors='ignore')
+            elif content_type == 'text/html':
+                html_content = part.get_payload(decode=True).decode('utf-8', errors='ignore')
+                soup = BeautifulSoup(html_content, 'html.parser')
+                result['body_text'] += soup.get_text()
+    else:
+        # If the email is not multipart
+        content_type = parsed_email.get_content_type()
+        if content_type == 'text/plain':
+            result['body_text'] = parsed_email.get_payload(decode=True).decode('utf-8', errors='ignore')
+        elif content_type == 'text/html':
+            html_content = parsed_email.get_payload(decode=True).decode('utf-8', errors='ignore')
+            soup = BeautifulSoup(html_content, 'html.parser')
+            result['body_text'] = soup.get_text()
+    
+    # Combine subject and body for text processing
+    combined_text = result['subject'] + " " + result['body_text']
+    
+    # Clean the text
+    result['clean_text'] = clean_text(combined_text)
+    
+    return result
+    
 def extract_bow_features(emails, max_features=1000, ngram_range=(1, 1), binary=False):
     """
     Extract Bag of Words features from a list of emails.

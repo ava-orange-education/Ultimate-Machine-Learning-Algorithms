@@ -67,7 +67,6 @@ plt.grid(True, alpha=0.3)
 plt.show()
 
 
-Figure 7.1: Principal component algorithm
 # Visualize the principal components 
 feature_names = iris.feature_names
 plt.figure(figsize=(12, 6))

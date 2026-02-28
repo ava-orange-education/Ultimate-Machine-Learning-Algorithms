@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.datasets import make_circles
 from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA 
 
 # Generate a non-linear dataset
 X, y = make_circles(n_samples=1000, noise=0.1, factor=0.2, random_state=42)

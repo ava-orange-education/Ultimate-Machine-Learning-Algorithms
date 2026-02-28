@@ -25,7 +25,7 @@ tsne_results = {}
 plt.figure(figsize=(15, 15))
 
 for i, perplexity in enumerate(perplexity_values):
-    tsne = TSNE(n_components=2, perplexity=perplexity, n_iter=1000, random_state=42)
+    tsne = TSNE(n_components=2, perplexity=perplexity, max_iter=1000, random_state=42)
     tsne_result = tsne.fit_transform(X_scaled)
     tsne_results[perplexity] = tsne_result
     

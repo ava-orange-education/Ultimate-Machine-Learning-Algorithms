@@ -1,4 +1,6 @@
 from sklearn.ensemble import IsolationForest
+import numpy as np
+import matplotlib.pyplot as plt
 
 def iforest_detector(data, n_estimators=100, contamination=0.05, random_state=42):
     """
@@ -31,6 +33,12 @@ def iforest_detector(data, n_estimators=100, contamination=0.05, random_state=42
     scores = -iforest.decision_function(data)  # Negative so higher = more anomalous
     
     return anomalies, scores
+
+# Generate 2D sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, (1000, 2))
+anomalies = np.random.uniform(-5, 5, (20, 2))
+data_2d = np.vstack([normal_data, anomalies])
 
 # Detect anomalies using Isolation Forest
 detected, scores = iforest_detector(data_2d, contamination=0.02)

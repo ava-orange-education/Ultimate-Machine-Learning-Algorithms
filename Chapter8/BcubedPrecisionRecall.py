@@ -86,9 +86,6 @@ print(f"BCubed Precision: {bcubed_precision:.4f}")
 print(f"BCubed Recall: {bcubed_recall:.4f}")
 print(f"BCubed F1: {bcubed_f1:.4f}")
 
-BCubed Precision: 1.0000
-BCubed Recall: 0.8764
-BCubed F1: 0.9341
 
 # Analysis of clustering quality
 if bcubed_f1 > 0.8:

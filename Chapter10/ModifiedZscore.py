@@ -1,3 +1,7 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+
 def modified_z_score_detector(data, threshold=3.5):
     """
     Detect anomalies using Modified Z-score method.
@@ -23,6 +27,12 @@ def modified_z_score_detector(data, threshold=3.5):
     # Find anomalies
     anomalies = modified_z_scores > threshold
     return anomalies
+
+# Generate sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, 1000)
+anomalies = np.random.normal(5, 1, 10)
+data = np.concatenate([normal_data, anomalies])
 
 # Detect anomalies using modified Z-score
 detected = modified_z_score_detector(data)

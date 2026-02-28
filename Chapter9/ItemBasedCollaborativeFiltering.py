@@ -81,6 +81,15 @@ class ItemBasedCF:
         
         return pd.DataFrame(top_predictions, columns=['item_id', 'predicted_rating'])
 
+# Example usage
+# Create sample ratings data
+ratings_data = pd.DataFrame({
+    'user_id': [1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5],
+    'item_id': [101, 102, 103, 101, 102, 104, 105, 101, 103, 104, 105, 102, 103, 105, 101, 103, 105],
+    'rating': [5.0, 3.0, 4.5, 4.0, 3.5, 4.0, 2.5, 2.5, 4.5, 5.0, 3.5, 4.5, 4.0, 3.5, 3.5, 5.0, 4.0]
+})
+
+
 # Example usage with the same ratings_data as before
 item_cf = ItemBasedCF()
 item_cf.fit(ratings_data)

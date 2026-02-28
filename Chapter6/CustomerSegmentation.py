@@ -7,6 +7,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN
 from sklearn.metrics import silhouette_score
 from scipy.cluster.hierarchy import dendrogram, linkage
+from scipy import stats
 
 # Generate synthetic customer data
 np.random.seed(42)
@@ -70,8 +71,7 @@ X_pca = pca.fit_transform(X_scaled)
 
 print(f"Explained variance ratio: {pca.explained_variance_ratio_}")
 print(f"Total explained variance: {sum(pca.explained_variance_ratio_):.2f}")
-Explained variance ratio: [0.24979281 0.22062141]
-Total explained variance: 0.47
+
 # Find optimal number of clusters using the elbow method
 wcss = []
 k_range = range(1, 11)

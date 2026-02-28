@@ -1,5 +1,6 @@
 from sklearn.cluster import KMeans
 import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
 import numpy as np
 # Generate synthetic data
 X, _ = make_blobs(n_samples=300, centers=5, cluster_std=0.60, random_state=0)

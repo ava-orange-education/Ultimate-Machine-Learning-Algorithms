@@ -1,4 +1,6 @@
 from sklearn.cluster import KMeans
+import numpy as np
+import matplotlib.pyplot as plt
 
 def kmeans_detector(data, n_clusters=2, threshold=0.95):
     """
@@ -35,6 +37,12 @@ def kmeans_detector(data, n_clusters=2, threshold=0.95):
     anomalies = distances > threshold_value
     
     return anomalies, distances, labels, centers
+
+# Generate 2D sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, (1000, 2))
+anomalies = np.random.uniform(-5, 5, (20, 2))
+data_2d = np.vstack([normal_data, anomalies])
 
 # Detect anomalies using KMeans
 detected, distances, labels, centers = kmeans_detector(data_2d, n_clusters=2, threshold=0.95)

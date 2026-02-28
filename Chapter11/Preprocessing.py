@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
-
+import numpy as np
 # Download necessary NLTK resources
 nltk.download('punkt')
 nltk.download('stopwords')

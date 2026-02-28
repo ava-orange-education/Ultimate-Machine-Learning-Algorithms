@@ -11,7 +11,7 @@ from sklearn.metrics import silhouette_score, adjusted_rand_score, calinski_hara
 
 
 def comprehensive_cluster_evaluation(X, labels, true_labels=None):
-     results = {} 
+    results = {} 
     # Internal evaluation (doesn't require ground truth)
     results['Silhouette Score'] = silhouette_score(X, labels)
     results['Calinski-Harabasz Index'] = calinski_harabasz_score(X, labels)

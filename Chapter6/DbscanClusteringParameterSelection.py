@@ -2,7 +2,8 @@ from sklearn.cluster import DBSCAN
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
-
+from sklearn.datasets import make_moons
+from sklearn.preprocessing import StandardScaler
 # Function to plot k-distance graph to help select epsilon
 def plot_k_distance(X, k):
     nbrs = NearestNeighbors(n_neighbors=k).fit(X)

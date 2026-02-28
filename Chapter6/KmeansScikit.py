@@ -1,6 +1,7 @@
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs 
 
 # Generate synthetic data
 X, y_true = make_blobs(n_samples=300, centers=4, cluster_std=0.60, random_state=0)

@@ -1,4 +1,6 @@
 from sklearn.cluster import DBSCAN
+import numpy as np
+import matplotlib.pyplot as plt
 
 def dbscan_detector(data, eps=0.5, min_samples=5):
     """
@@ -24,6 +26,12 @@ def dbscan_detector(data, eps=0.5, min_samples=5):
     anomalies = labels == -1
     
     return anomalies, labels
+
+# Generate 2D sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, (1000, 2))
+anomalies = np.random.uniform(-5, 5, (20, 2))
+data_2d = np.vstack([normal_data, anomalies])
 
 # Detect anomalies using DBSCAN
 detected, labels = dbscan_detector(data_2d, eps=0.3, min_samples=10)

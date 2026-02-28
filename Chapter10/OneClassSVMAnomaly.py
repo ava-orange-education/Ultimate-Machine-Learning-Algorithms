@@ -1,4 +1,7 @@
 from sklearn.svm import OneClassSVM
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
 
 def ocsvm_detector(data, nu=0.05, kernel='rbf', gamma='scale'):
     """
@@ -31,6 +34,13 @@ def ocsvm_detector(data, nu=0.05, kernel='rbf', gamma='scale'):
     scores = -ocsvm.decision_function(data).ravel()  # Negative so higher = more anomalous
     
     return anomalies, scores
+
+
+# Generate 2D sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, (1000, 2))
+anomalies = np.random.uniform(-5, 5, (20, 2))
+data_2d = np.vstack([normal_data, anomalies])
 
 # Detect anomalies using One-Class SVM
 detected, scores = ocsvm_detector(data_2d, nu=0.02)

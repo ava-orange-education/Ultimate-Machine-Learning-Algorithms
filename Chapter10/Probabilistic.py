@@ -1,5 +1,7 @@
 from scipy.stats import norm
-
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
 def gaussian_detector(data, threshold=0.001):
     """
     Detect anomalies using Gaussian distribution.
@@ -19,7 +21,13 @@ def gaussian_detector(data, threshold=0.001):
     
     # Find anomalies (low probability points)
     anomalies = probs < threshold
-   return anomalies, probs, mu, std
+    return anomalies, probs, mu, std
+
+# Generate sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, 1000)
+anomalies = np.random.normal(5, 1, 10)
+data = np.concatenate([normal_data, anomalies])
 
 # Detect anomalies using Gaussian model
 detected, probs, mu, std = gaussian_detector(data)

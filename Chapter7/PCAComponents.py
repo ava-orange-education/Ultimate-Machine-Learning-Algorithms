@@ -1,6 +1,16 @@
 from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
 import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.datasets import load_iris
+# Load the Iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+feature_names = iris.feature_names
+# Standardize the data
+scaler = StandardScaler()
+X_std = scaler.fit_transform(X)
 # Determine number of components based on explained variance
 pca = PCA()
 pca.fit(X_std)

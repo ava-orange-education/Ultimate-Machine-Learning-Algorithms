@@ -55,8 +55,7 @@ ratings = pd.read_csv(
 # Display basic info
 print("Movies dataset shape:", movies.shape)
 print("Ratings dataset shape:", ratings.shape)
-Movies dataset shape: (3883, 3)
-Ratings dataset shape: (1000209, 4)
+
 # Explore rating distribution
 plt.figure(figsize=(10, 6))
 sns.countplot(x='rating', data=ratings)

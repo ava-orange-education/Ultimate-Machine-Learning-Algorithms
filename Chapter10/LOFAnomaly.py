@@ -1,4 +1,6 @@
 from sklearn.neighbors import LocalOutlierFactor
+import numpy as np
+import matplotlib.pyplot as plt
 
 def lof_detector(data, n_neighbors=20, contamination=0.05):
     """
@@ -31,6 +33,13 @@ def lof_detector(data, n_neighbors=20, contamination=0.05):
         scores = -lof.decision_function(data)  # In newer sklearn versions
     
     return anomalies, scores
+
+# Generate 2D sample data with anomalies
+np.random.seed(42)
+normal_data = np.random.normal(0, 1, (1000, 2))
+anomalies = np.random.uniform(-5, 5, (20, 2))
+data_2d = np.vstack([normal_data, anomalies])
+
 
 # Detect anomalies using LOF
 detected, scores = lof_detector(data_2d, n_neighbors=20, contamination=0.02)

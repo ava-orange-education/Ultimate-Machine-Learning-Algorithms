@@ -76,3 +76,35 @@ plt.grid(True, alpha=0.3)
 plt.show()
 
 
+# Visualize the original and reconstructed images
+n = 10  # Number of digits to display
+plt.figure(figsize=(20, 4))
+
+for i in range(n):
+    # Original
+    ax = plt.subplot(2, n, i + 1)
+    plt.imshow(np.asarray(X_test)[i].reshape(28, 28), cmap='gray')
+    plt.title("Original")
+    plt.axis('off')
+    
+    # Reconstruction
+    ax = plt.subplot(2, n, i + 1 + n)
+    plt.imshow(decoded_imgs[i].reshape(28, 28), cmap='gray')
+    plt.title("Reconstructed")
+    plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+
+# Visualize the encoded data in 2D using t-SNE
+from sklearn.manifold import TSNE
+# Project the encoded data to 2D for visualization
+tsne = TSNE(n_components=2, perplexity=30, random_state=42)
+encoded_imgs_2d = tsne.fit_transform(encoded_imgs)
+
+plt.figure(figsize=(12, 10))
+scatter = plt.scatter(encoded_imgs_2d[:, 0], encoded_imgs_2d[:, 1], c=y_test, cmap='tab10', alpha=0.7, s=30)
+plt.colorbar(scatter, label='Digit')
+plt.title('t-SNE Visualization of Encoded MNIST Digits')
+plt.grid(True, alpha=0.3)
+plt.show()

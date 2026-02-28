@@ -1,4 +1,6 @@
 from sklearn.mixture import GaussianMixture
+import numpy as np
+import matplotlib.pyplot as plt
 
 def gmm_detector(data, n_components=2, threshold=0.01):
     """
