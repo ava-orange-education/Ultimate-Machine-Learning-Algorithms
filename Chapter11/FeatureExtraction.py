@@ -4,6 +4,7 @@ from email.parser import Parser
 import string
 import nltk 
 from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 def clean_text(text):
     """
@@ -162,7 +163,7 @@ print("First 10 feature names:", feature_names[:10])
 print("Feature matrix:")
 print(features.toarray())
 
-from sklearn.feature_extraction.text import TfidfVectorizer
+
 
 def extract_tfidf_features(emails, max_features=1000, ngram_range=(1, 1), min_df=2):
     """

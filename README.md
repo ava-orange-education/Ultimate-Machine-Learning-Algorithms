@@ -14,7 +14,7 @@ This repository contains comprehensive implementations of machine learning algor
 - **Chapter 8**: Clustering Validation (Hopkins Statistics, Silhouette, Gap Statistics)
 - **Chapter 9**: Recommender Systems (Content-Based, Collaborative Filtering, Matrix Factorization)
 - **Chapter 10**: Anomaly Detection (Statistical Methods, Clustering-Based, Isolation Forest, Autoencoders)
-- **Chapter 11**: Spam Classification (Preprocessing, Extraction, Selection, Text Classification)
+- **Chapter 11**: Spam Email Classification (Preprocessing, Extraction, Selection, Text Classification)
 
 ## Prerequisites
 - Python 3.8 or higher
